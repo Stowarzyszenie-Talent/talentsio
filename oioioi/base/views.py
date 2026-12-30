@@ -163,6 +163,9 @@ def login_view(request, redirect_field_name=REDIRECT_FIELD_NAME, **kwargs):
 def translate_view(request):
     if 'query' in request.GET:
         return {'answer': gettext(request.GET['query'])}
+    # Stupid bots...
+    elif not request.GET:
+        return {}
     else:
         raise SuspiciousOperation
 
